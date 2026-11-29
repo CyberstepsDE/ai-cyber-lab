@@ -62,6 +62,9 @@ Check each line in PowerShell. The full setup is in the main [README](../README.
 | The lab folder, up to date | `cd "$HOME\ai-cyber-lab"; git pull` | `git clone https://github.com/CyberstepsDE/ai-cyber-lab.git "$HOME\ai-cyber-lab"` |
 | The GRC files | `Test-Path "$HOME\ai-cyber-lab\samples\grc\task.md"` says `True` | run `git pull` in the lab folder |
 
+Start Claude Code with **`claude --model sonnet`** in every demo, as the steps below do: Sonnet
+handles these tasks well and uses much less of your usage than Opus.
+
 When Claude Code starts, check the bottom bar says **Manual mode** (press Shift+Tab until
 it does): the agent then asks before it runs a command or fetches a page.
 
@@ -75,10 +78,10 @@ how most people start.
 1. Open a new PowerShell window and start Claude Code in an empty folder:
 
    ```powershell
-   mkdir "$HOME\blank" -Force; cd "$HOME\blank"; claude
+   mkdir "$HOME\blank" -Force; cd "$HOME\blank"; claude --model sonnet
    ```
 
-   Kali: `mkdir -p ~/blank && cd ~/blank && claude`
+   Kali: `mkdir -p ~/blank && cd ~/blank && claude --model sonnet`
 
 2. If it asks whether you trust the folder: yes.
 3. Paste this prompt and press Enter:
@@ -115,10 +118,10 @@ Still no reference texts and no method.
    start Claude Code there:
 
    ```powershell
-   mkdir "$HOME\demo2" -Force; Copy-Item "$HOME\ai-cyber-lab\samples\grc\beispiel-it\company-profile.md","$HOME\ai-cyber-lab\samples\grc\beispiel-it\questionnaire-answers.md" "$HOME\demo2"; cd "$HOME\demo2"; claude
+   mkdir "$HOME\demo2" -Force; Copy-Item "$HOME\ai-cyber-lab\samples\grc\beispiel-it\company-profile.md","$HOME\ai-cyber-lab\samples\grc\beispiel-it\questionnaire-answers.md" "$HOME\demo2"; cd "$HOME\demo2"; claude --model sonnet
    ```
 
-   Kali: `mkdir -p ~/demo2 && cp ~/ai-cyber-lab/samples/grc/beispiel-it/{company-profile,questionnaire-answers}.md ~/demo2 && cd ~/demo2 && claude`
+   Kali: `mkdir -p ~/demo2 && cp ~/ai-cyber-lab/samples/grc/beispiel-it/{company-profile,questionnaire-answers}.md ~/demo2 && cd ~/demo2 && claude --model sonnet`
 
 2. Trust the folder. Paste this prompt:
 
@@ -166,10 +169,10 @@ Open `.claude/skills/grc-assess/SKILL.md` to read it: it is plain English.
 1. Open a new PowerShell window and start Claude Code in the lab folder:
 
    ```powershell
-   cd "$HOME\ai-cyber-lab"; claude
+   cd "$HOME\ai-cyber-lab"; claude --model sonnet
    ```
 
-   Kali: `cd ~/ai-cyber-lab && claude`
+   Kali: `cd ~/ai-cyber-lab && claude --model sonnet`
 
 2. Type:
 
@@ -222,8 +225,8 @@ fetches seven of those pages from the web and checks them against NIST CSF 2.0.
 **Steps**
 
 1. Open a **second** PowerShell window (keep demo 3 open to show its report) and start
-   Claude Code in the lab folder: `cd "$HOME\ai-cyber-lab"; claude`
-   (Kali: `cd ~/ai-cyber-lab && claude`).
+   Claude Code in the lab folder: `cd "$HOME\ai-cyber-lab"; claude --model sonnet`
+   (Kali: `cd ~/ai-cyber-lab && claude --model sonnet`).
 2. Type:
 
    ```text
