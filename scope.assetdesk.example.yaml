@@ -15,6 +15,7 @@ tools_allowed:
   - curl
   - the browser
   - sqlmap, at low speed, only against assetdesk
+  - Pentest-AI (ptai) MCP tools: run_recon, run_probe, http_request, and the oracle
 
 not_allowed:
   - any host, address or account that is not listed under targets
