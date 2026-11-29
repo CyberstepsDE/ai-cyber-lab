@@ -4,7 +4,13 @@
     "deny": [
       "Read(./.env)",
       "Read(./.env.*)",
-      "Read(./openrouter.json)"
+      "Read(./openrouter.json)",
+      "Bash(docker exec *)",
+      "Bash(docker cp *)",
+      "Bash(docker inspect *)",
+      "Bash(sudo docker exec *)",
+      "Bash(sudo docker cp *)",
+      "Bash(sudo docker inspect *)"
     ],
     "ask": [
       "Bash(ssh *)",

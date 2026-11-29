@@ -71,6 +71,7 @@ application.
 |---|---|
 | Load the context at the start of a session | `/lab-start` |
 | Read a log file and decide what happened | `/triage-log` |
+| Test a lab web target from `work/scope.yaml` step by step | `/pentest` |
 | Check every finding against its evidence | `/review-findings` |
 | Write the report or incident note | `/report` |
 | Leave a note for the next session | `/lab-save` |
