@@ -15,7 +15,7 @@ model.
 | 1 | Nothing: just ask | an empty folder `blank` | one prompt | about 1 min |
 | 2 | A better prompt plus the company's documents | a folder `demo2` with two company files | one prompt | about 1 min |
 | 3 | A method and the reference texts | the lab folder `ai-cyber-lab` | `/grc-assess samples/grc/task.md`, then `Go on with your proposals` | about 4 min |
-| 4 | A real company's public evidence | the lab folder `ai-cyber-lab` | `/grc-assess samples/grc/task-gitlab.md`, then `Go on with your proposals` | 8 to 10 min |
+| 4 | A real company's public evidence | the lab folder `ai-cyber-lab` | `/grc-assess samples/grc/task-gitlab.md`, then `Go on with your proposals` | 4 to 10 min |
 
 **Instructors:** run them in this order. Demo 4 is slow: start it as soon as demo 3 has
 shown its report, and talk through demo 3 while demo 4 runs.
@@ -219,8 +219,9 @@ fetches seven of those pages from the web and checks them against NIST CSF 2.0.
 
 **Steps**
 
-1. In the lab folder, start a fresh conversation: type `/clear` (or open a new
-   PowerShell window with `cd "$HOME\ai-cyber-lab"; claude`).
+1. Open a **second** PowerShell window (keep demo 3 open to show its report) and start
+   Claude Code in the lab folder: `cd "$HOME\ai-cyber-lab"; claude`
+   (Kali: `cd ~/ai-cyber-lab && claude`).
 2. Type:
 
    ```text
@@ -228,18 +229,18 @@ fetches seven of those pages from the web and checks them against NIST CSF 2.0.
    ```
 
 3. It reads the task and asks its questions. Type `Go on with your proposals`.
-4. It asks to fetch from `gitlab.com`. Choose **"Yes, and don't ask again"** for that
-   domain.
-5. Wait **8 to 10 minutes**: every page goes through the fetch tool. (Instructors: start
-   it, then go back to demo 3's report.)
+4. It asks to fetch from `gitlab.com`, and usually also to download the pages with
+   `curl` into `work/evidence/` (faster, and it keeps a copy it can quote from). Allow
+   both: **"Yes, and don't ask again"**.
+5. Wait **4 to 10 minutes**. (Instructors: start it, then go back to demo 3's report.)
 6. When it shows the draft summary, type `save it`, and open it like in demo 3 (the file
    name contains `gitlab`).
 
 **What you should see:** real sentences from a real company, each with a link to the page
 on `handbook.gitlab.com` that you can click. And where the public text stops: access
-reviews with no frequency for privileged access, a promise to contact regulators with no
-owner or deadline, no training for management, a pointer to an internal document nobody
-outside can read. Those become **open** points with questions, exactly what an auditor
+reviews with no frequency for privileged access, MFA that "must be enforced" on one line
+and is required "whenever possible" on another, no training for management, a pointer to
+an internal document nobody outside can read. Those become **open** points with questions, exactly what an auditor
 would write.
 
 GitLab's control page also contains instructions written for GitLab's own AI review
