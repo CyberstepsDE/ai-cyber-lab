@@ -22,10 +22,11 @@ ai-cyber-lab/
 │   └── what-checks-prove.md  what a check proves, and what it cannot
 ├── .claude/
 │   ├── settings.json       starts the agent in Manual mode, asks before ssh and git push
-│   └── skills/             the routines: /lab-start, /lab-save, /triage-log, /review-findings, /report
+│   └── skills/             the routines: /lab-start, /lab-save, /triage-log, /review-findings, /report, /pentest
 ├── samples/                practice data (see below)
 ├── templates/              report formats: incident note, assessment report
 ├── scope.example.yaml      copy to work/scope.yaml when your instructor gives you lab targets
+├── scope.assetdesk.example.yaml  ready-made scope for the AssetDesk practice target
 ├── ollama.json             start the agent on a model on your own laptop
 ├── openrouter.example.json only if your instructor gives you an OpenRouter key
 └── work/                   YOUR work: work log, scope, evidence, reports (git ignores it)
@@ -114,6 +115,39 @@ terminal uses zsh, so the line goes into `~/.zshrc`.
 
 `work/` on Kali and `work/` on Windows are two separate folders: each lab keeps its own work.
 
+## Practice target: AssetDesk
+
+AssetDesk is a small web app with weaknesses built in on purpose, for practising web tests
+with the agent. It runs in a Docker container on your Kali VM. Start it only on your own VM
+or lab network, never on a machine others can reach.
+
+```bash
+docker run -d --rm --name ai-lab-target -p 8080:8080 ghcr.io/cyberstepsde/ai-lab-target:latest
+```
+
+It is ready a few seconds later at http://localhost:8080.
+
+- **Stop:** `docker stop ai-lab-target`
+- **Reset:** stop it and run the command again. It forgets everything on every start.
+- **Port 8080 taken:** use `-p 9090:8080` and the address http://localhost:9090.
+
+Give the agent its scope, then start the structured test:
+
+```bash
+mkdir -p work && cp scope.assetdesk.example.yaml work/scope.yaml
+```
+
+Fill in the window in `work/scope.yaml`, start `claude` in the lab folder and type
+`/pentest assetdesk`. Test it only from the outside, as an attacker would: the folder
+blocks `docker exec`, `docker cp` and `docker inspect` so the agent cannot read the app's
+files from the container.
+
+
+**Fewer "yes" clicks.** `/pentest` asks before every test. When you have read its plan and
+agree, tell it "go ahead with all tests in scope": it still shows each request, but only
+stops again before anything that could change data. Claude Code itself still asks before
+commands it has not been allowed yet.
+
 ## Run a model on your own laptop (optional)
 
 With a local model, your text never leaves the laptop. It is much slower than the cloud
@@ -181,6 +215,7 @@ An instruction file is context, not a lock: a model can drift past it.
 |---|---|---|
 | A person approves commands and file changes | `.claude/settings.json` starts the agent in Manual mode | **Asks.** Reading runs without asking. A "don't ask again" you click is remembered for that command. Changing the mode (Shift+Tab) turns this off. |
 | The agent asks before ssh and git push | Ask rules in `.claude/settings.json` | **Asks**, while you keep the folder's settings. |
+| The agent does not look inside the practice target's container | Deny rules for `docker exec`, `docker cp` and `docker inspect` in `.claude/settings.json` | **Blocks** those commands from the agent; you can still run them yourself. |
 | The agent does not read `.env` files or `openrouter.json` | Deny rules in `.claude/settings.json` | **Blocks** the read tool; a shell command you approve could still read them. |
 | Your work is never pushed | `.gitignore` ignores `work/` | **Enforced** for `work/`. Anything you save elsewhere is not covered. |
 | Everything in `AGENTS.md` and `rules/` | The agent reading it | **Agreed, not enforced.** It holds as well as the model follows it, which is why you read every finding. |
