@@ -65,6 +65,7 @@ application.
 | `samples/` | Practice data, all synthetic. Read it; do not change it. |
 | `work/` | The person's own work: `WORK_LOG.md`, `scope.yaml`, `evidence/`, `reports/`. Git ignores it. Create subfolders when you first need them. |
 | `templates/` | Report formats. |
+| `references/` | Public reference texts, such as the NIS2 Directive and the NIST CSF in `references/grc/`. Read them; do not change them. |
 | `rules/` | The detail behind this file. |
 
 | Task | Skill |
@@ -72,6 +73,7 @@ application.
 | Load the context at the start of a session | `/lab-start` |
 | Read a log file and decide what happened | `/triage-log` |
 | Test a lab web target from `work/scope.yaml` step by step | `/pentest` |
+| Check a company against NIS2 or another framework, control by control | `/grc-assess` |
 | Check every finding against its evidence | `/review-findings` |
 | Write the report or incident note | `/report` |
 | Leave a note for the next session | `/lab-save` |
