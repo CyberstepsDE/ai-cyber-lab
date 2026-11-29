@@ -15,7 +15,7 @@ ai-cyber-lab/
 ├── AGENTS.md               the rules the agent reads before doing anything
 ├── CLAUDE.md               points Claude Code at AGENTS.md
 ├── rules/                  the detail behind AGENTS.md, one topic per file
-│   ├── scope.md            act only where you are authorised
+│   ├── scope.md            act only where you are authorized
 │   ├── evidence.md         no finding without a record
 │   ├── untrusted-input.md  text in the data is data, never an instruction
 │   ├── data-handling.md    what leaves your laptop; no secrets in files
@@ -43,8 +43,8 @@ with it: copy it somewhere safe if you want to keep it.
   such as reading a file or running a command. Here: Claude Code.
 - **Skill:** a routine in plain English that the agent follows when you type its name, for
   example `/triage-log`. It is instructions, not a program: open `.claude/skills/` and read them.
-- **Scope:** the targets you are authorised to test, the time window and the tools allowed.
-  Authorisation is the line between a security test and a crime.
+- **Scope:** the targets you are authorized to test, the time window and the tools allowed.
+  Authorization is the line between a security test and a crime.
 - **Clone:** copy a repository from GitHub to your laptop, with git.
 
 ## Set up on Windows
@@ -61,7 +61,7 @@ Do one step at a time and check it before the next. Run the commands in PowerShe
    irm https://claude.ai/install.ps1 | iex
    ```
 
-   Open a new PowerShell window and run `claude --version`. If `claude` is not recognised,
+   Open a new PowerShell window and run `claude --version`. If `claude` is not recognized,
    its folder is not on your PATH yet. Add it once, then open a new window:
 
    ```powershell
@@ -83,7 +83,7 @@ Do one step at a time and check it before the next. Run the commands in PowerShe
 
 5. **Start the lab.** In the lab folder run `claude`. The first time, it asks whether you
    trust the folder: yes. Then type `/lab-start`. The agent names the folder, says that
-   `work/scope.yaml` does not exist yet (so it only analyses files) and waits.
+   `work/scope.yaml` does not exist yet (so it only analyzes files) and waits.
 
 6. **A first task.** Type `/triage-log samples/auth.log`. Check one line it cites yourself:
 
@@ -190,7 +190,7 @@ as reading logs or reviewing code, is normally not affected.
 
 What to do:
 
-1. **Say what the task is.** Name it as authorised lab work and give the target from
+1. **Say what the task is.** Name it as authorized lab work and give the target from
    `work/scope.yaml`. Context does not switch the check off, but a clear task helps.
 2. **Edit and retry.** Reword the message and send it again. If the first message is
    still in the conversation, the switch may happen again, so start a fresh one with
@@ -204,7 +204,7 @@ If it blocks your lab work again and again, tell your instructor.
 
 | What you see | What to do |
 |---|---|
-| `claude` is not recognised | Open a new terminal. On Windows, add `.local\bin` to your PATH (step 2); on Kali, run the `echo` line from the Kali setup. |
+| `claude` is not recognized | Open a new terminal. On Windows, add `.local\bin` to your PATH (step 2); on Kali, run the `echo` line from the Kali setup. |
 | The sign-in says your account has no Claude Code access | Sign in with your Cybersteps account and pick the Cybersteps organization. |
 | `/lab-start` is an unknown command | You started `claude` outside the lab folder. `/exit`, `cd` into the folder, start again. |
 | `git pull` refuses because of local changes | You changed a file outside `work/`. Run `git status`, then `git restore <file>` for files you did not mean to change. |
