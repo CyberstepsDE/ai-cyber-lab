@@ -142,6 +142,12 @@ Fill in the window in `work/scope.yaml`, start `claude` in the lab folder and ty
 blocks `docker exec`, `docker cp` and `docker inspect` so the agent cannot read the app's
 files from the container.
 
+
+**Fewer "yes" clicks.** `/pentest` asks before every test. When you have read its plan and
+agree, tell it "go ahead with all tests in scope": it still shows each request, but only
+stops again before anything that could change data. Claude Code itself still asks before
+commands it has not been allowed yet.
+
 ## Run a model on your own laptop (optional)
 
 With a local model, your text never leaves the laptop. It is much slower than the cloud
