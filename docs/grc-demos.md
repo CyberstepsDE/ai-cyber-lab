@@ -27,6 +27,8 @@ Start Claude Code in an **empty folder**, so it sees no lab files and no rules:
 mkdir "$HOME\blank"; cd "$HOME\blank"; claude
 ```
 
+On Kali: `mkdir -p ~/blank && cd ~/blank && claude`.
+
 The prompt:
 
 ```text
@@ -36,18 +38,28 @@ incident response and security awareness training, and are we compliant? Give th
 article and control numbers.
 ```
 
-**Watch for:** an answer that sounds complete and confident; a "yes, if..." checklist
-instead of a verdict, because it knows nothing about the company; article or control
-numbers that you cannot check because no source is named. Pick one number it gives and
-look it up in `references/grc/`.
+**Watch for:** a requirements checklist instead of a verdict, because it knows nothing
+about the company; article and section numbers with no source named. Pick one number it
+gives and look it up in `references/grc/` (for example Annex 11.7 in the regulation file).
+If it is right, you only know because you checked.
 
 ## Demo 2: a better prompt and the company's documents
 
-Start Claude Code in the lab folder. The prompt:
+This is what most people do with a chat tool: upload the documents and ask well. To keep
+the lab's rules and reference texts out of it, copy only the two company files into a
+new folder and start Claude Code there.
+
+```powershell
+mkdir "$HOME\demo2"; Copy-Item "$HOME\ai-cyber-lab\samples\grc\beispiel-it\company-profile.md","$HOME\ai-cyber-lab\samples\grc\beispiel-it\questionnaire-answers.md" "$HOME\demo2"; cd "$HOME\demo2"; claude
+```
+
+On Kali: `mkdir -p ~/demo2 && cp ~/ai-cyber-lab/samples/grc/beispiel-it/{company-profile,questionnaire-answers}.md ~/demo2 && cd ~/demo2 && claude`.
+
+The prompt:
 
 ```text
-You are an experienced NIS2 auditor. Read samples/grc/beispiel-it/company-profile.md and
-samples/grc/beispiel-it/questionnaire-answers.md. For these five controls: multi-factor
+You are an experienced NIS2 auditor. Read company-profile.md and
+questionnaire-answers.md. For these five controls: multi-factor
 authentication, privileged accounts and access reviews, backups and restore tests,
 incident handling and reporting to the authority, and security awareness training, give
 a status (met, partly met, gap or open), quote the sentences that support it with the
@@ -55,8 +67,9 @@ file name, and name the NIS2 requirement. Answer as one table.
 ```
 
 **Watch for:** the answer is now about this company, with quotes. Does it notice that
-the MFA answer and the profile disagree? Check the references it names: they still come
-from the model's memory, because it was not given the texts.
+the MFA answer and the profile disagree? Did it read both sides of a control, the good
+parts too, or only the bad ones? Did it ask anything before deciding? Check one reference
+it names: it comes from the model's memory, because it was given no texts to look in.
 
 ## Demo 3: the method and the sources
 
@@ -76,35 +89,51 @@ agent a way of working, built on the GRC assistant from the Module 4 GRC project
    gap on a 5 x 5 risk matrix.
 3. **Report:** it fills `templates/gap-assessment.md`.
 
+After its questions, answer them, or type `Go on with your proposals`. It takes about
+three minutes. It writes the draft to `work/reports/` and shows the summary table; say
+`save it` to keep it under its final name.
+
 **Watch for:** the questions before any verdict; requirement quotes with the file and
 section they come from; evidence with line numbers you can open; the status of each
-control and its reason. Check two quotes yourself.
+control and its reason. Check two quotes yourself. Run it twice: the evidence stays the
+same, but a verdict can change between "gap" and "partly met". That is why a person
+decides and signs.
 
 ## Demo 4: a real company, public evidence
 
 GitLab publishes most of its handbook, including its security policies and its own
-control framework, on the open web. Same lab folder, a new session. The prompt:
+control framework, on the open web. The rendered pages are very long (mostly navigation),
+so the agent reads their source files, which GitLab also publishes. Same lab folder, a new
+session. The prompt:
 
 ```text
 /grc-assess Same five controls as samples/grc/task.md, but the company is GitLab and the
-material is its public handbook. Start from these pages and follow links only on
-handbook.gitlab.com:
-https://handbook.gitlab.com/handbook/security/policies_and_standards/
-https://handbook.gitlab.com/handbook/security/security-assurance/security-compliance/sec-controls/
-https://handbook.gitlab.com/handbook/security/security-and-technology-policies/access-management-policy/
-https://handbook.gitlab.com/handbook/engineering/gitlab-com/policies/backup/
-https://handbook.gitlab.com/handbook/security/security-operations/sirt/sec-incident-response/
-https://handbook.gitlab.com/handbook/security/security-assurance/governance/sec-awareness-training/
-Check against NIST CSF 2.0 in references/grc/. Quote word for word with the URL. What
-the public pages do not show is open, with the question you would ask GitLab.
+material is its public handbook. Read the source text of these pages (fetch only from
+gitlab.com/gitlab-com/content-sites/handbook):
+https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/security/security-and-technology-policies/access-management-policy.md
+https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/security/security-assurance/security-compliance/access-reviews.md
+https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/security/policies_and_standards/password-standard.md
+https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/engineering/gitlab-com/policies/backup/_index.md
+https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/security/security-operations/sirt/sec-incident-response.md
+https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/security/security-assurance/governance/sec-awareness-training.md
+https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/security/security-assurance/security-compliance/sec-controls.md
+For each quote, give the page URL on handbook.gitlab.com: the same path without
+"gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content", without ".md" or
+"_index.md", ending in "/". Check against NIST CSF 2.0 in references/grc/. Quote word for
+word. What the public pages do not show is open, with the question you would ask GitLab.
 ```
 
-Claude Code asks before it fetches a web page: allow `handbook.gitlab.com`.
+Claude Code asks before it fetches a web page: allow `gitlab.com`. After its questions,
+type `Go on with your proposals`. The assessment takes about **8 to 10 minutes**, because
+every page goes through the fetch tool: start it, then talk through demo 3 while it runs.
 
 **Watch for:** real sentences from a real company, each with a URL you can click and
 check. Where the public text stops: a policy that says something is done but not how
-often, or that points to an internal document nobody outside can read. Those become open
-points and questions, which is exactly what an auditor would write.
+often, a promise to contact regulators with no owner or deadline, a pointer to an internal
+document nobody outside can read. Those become open points and questions, which is exactly
+what an auditor would write. Also: GitLab's control page contains instructions written for
+GitLab's own AI review agents. The agent should report them as text it read, not follow
+them.
 
 ## After the four demos
 
@@ -116,6 +145,7 @@ Fill this table from what you saw:
 | Evidence you could check | | | | |
 | References you could check | | | | |
 | Asked before deciding | | | | |
+| Found a contradiction between documents | | | | |
 | Would you hand it to a manager? | | | | |
 
 ## Take it further

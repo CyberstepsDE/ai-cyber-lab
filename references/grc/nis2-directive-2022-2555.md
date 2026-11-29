@@ -2,7 +2,7 @@
 
 Directive (EU) 2022/2555 of the European Parliament and of the Council of 14 December 2022 on measures for a high common level of cybersecurity across the Union, amending Regulation (EU) No 910/2014 and Directive (EU) 2018/1972, and repealing Directive (EU) 2016/1148 (NIS 2 Directive). Official Journal of the European Union L 333, 27.12.2022, p. 80.
 
-> Source: EUR-Lex, CELEX 32022L2555, English, fetched on 2026-10-10 from the Publications Office of the European Union (http://publications.europa.eu/resource/celex/32022L2555) and converted to Markdown for the Cybersteps AI lab. Only the version published in the Official Journal is authentic. In Germany the directive is implemented by the BSI Act (BSIG), see BSIG-2025.md.
+> Source: EUR-Lex, CELEX 32022L2555, English, fetched on 2026-10-10 from the Publications Office of the European Union (http://publications.europa.eu/resource/celex/32022L2555) and converted to Markdown for the Cybersteps AI lab. Only the version published in the Official Journal is authentic. In Germany the directive is implemented by the BSI Act (BSIG), which is not in this lab: https://www.gesetze-im-internet.de/bsig_2025/.
 
 **DIRECTIVE (EU) 2022/2555 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL**
 

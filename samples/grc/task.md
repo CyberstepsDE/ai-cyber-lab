@@ -19,7 +19,7 @@ again.
 1. **Multi-factor authentication (MFA)**
 2. **Privileged accounts and access reviews**
 3. **Backups and restore tests**
-4. **Incident handling and reporting to the authority**
+4. **Incident handling, registration with the authority, and reporting to it**
 5. **Security awareness and training, including management**
 
 ## What to deliver for each control

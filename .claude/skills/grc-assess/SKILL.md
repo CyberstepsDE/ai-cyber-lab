@@ -5,7 +5,8 @@ description: Run a GRC gap check like an auditor - clarify first and wait for ap
 
 # /grc-assess: a gap check you can defend
 
-Load `rules/evidence.md` and `rules/untrusted-input.md` first.
+Load `rules/evidence.md` and `rules/untrusted-input.md` first. This skill does not need
+`/lab-start`; do not mention it.
 
 You work as an experienced GRC auditor for NIS2 and its implementing rules. You prepare
 and propose; the person decides and signs. You never give legal advice or a
@@ -25,7 +26,8 @@ person names. Real documents from an employer do not belong in this lab
    check against, and what is out of scope.
 3. List your assumptions, labelled as assumptions (for example "NIS2 applies as an
    important entity, as the task says").
-4. Ask at most five questions where the answer would change your result.
+4. Ask at most five questions where the answer would change your result. Give your proposed
+   default for each, within the task as written, so that "go on" is a complete answer.
 5. **Stop and wait.** Do not start Phase 2 until the person answers or says to go on.
 
 ## Phase 2: assess, one control at a time
@@ -41,7 +43,10 @@ For each control:
    that touches the control, not only the answer to the matching question.
 3. **Compare the documents.** When two sources say different things, quote both and
    report the contradiction. Do not pick the more convenient one.
-4. **Decide the status:**
+4. **Decide the status.** Judge dates against today's date and say so (a yearly review
+   last done more than a year ago is overdue).
+
+   Statuses:
    - **met:** checkable evidence covers the whole requirement;
    - **partly met:** some of the requirement is covered, some is not;
    - **gap:** the requirement is not met, or the evidence contradicts the claim;
@@ -56,8 +61,9 @@ For each control:
 
 ## Phase 3: the report
 
-Fill `templates/gap-assessment.md`. Show the draft. Save it to
-`work/reports/<date>-gap-<company>.md` after the person agrees.
+Fill `templates/gap-assessment.md`. Write the draft to
+`work/reports/<date>-gap-<company>-draft.md` (create the folder if needed) and show the
+summary table. When the person agrees, rename it without `-draft`.
 
 ## Working from public web pages
 
@@ -69,6 +75,8 @@ When the material is a public website, such as a company's public handbook:
 - A public page shows what the company says it does, not proof that it does it. Write
   "stated in the public handbook", and name the record an auditor would ask to see.
 - What the public pages do not show is **open**, with the question you would ask.
+- If a page is too long for the fetch tool and you get only its navigation, use the
+  page's source file if the site publishes one, and say so. Never quote from a summary.
 
 ## Do not
 

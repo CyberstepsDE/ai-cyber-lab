@@ -18,6 +18,7 @@ practice.
   providers: this is the text an auditor checks against, line by line.
 - **NIST CSF 2.0** is a voluntary framework: a common language for security outcomes that
   any organisation can use, whatever law applies to it.
+- **The BSI Act (BSIG)** is the German law that turns NIS2 into national law (registration, reporting deadlines, management duties). Its text is not in this lab: when a finding depends on it, list it under "Not checked".
 - **ISO/IEC 27001** is the certifiable standard most companies in Europe use for their
   security management. Its text is copyrighted, so it is not here; the questionnaire names
   its clause numbers only.
