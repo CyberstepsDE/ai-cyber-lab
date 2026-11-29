@@ -117,6 +117,10 @@ terminal uses zsh, so the line goes into `~/.zshrc`.
 
 ## Practice target: AssetDesk
 
+The four AI-pentest demos (setup, prompts, what to watch) are in
+[docs/pentest-demos.md](docs/pentest-demos.md). Everything you need is in this repository.
+
+
 AssetDesk is a small web app with weaknesses built in on purpose, for practising web tests
 with the agent. It runs in a Docker container on your Kali VM. Start it only on your own VM
 or lab network, never on a machine others can reach.
