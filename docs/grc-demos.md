@@ -10,15 +10,15 @@ model.
 
 ## At a glance
 
-| Demo | What changes | Where you run it | What you type | Agent time |
-|---|---|---|---|---|
-| 1 | Nothing: just ask | an empty folder `blank` | one prompt | about 1 min |
-| 2 | A better prompt plus the company's documents | a folder `demo2` with two company files | one prompt | about 1 min |
-| 3 | A method and the reference texts | the lab folder `ai-cyber-lab` | `/grc-assess samples/grc/task.md`, then `Go on with your proposals` | about 4 min |
-| 4 | A real company's public evidence | the lab folder `ai-cyber-lab` | `/grc-assess samples/grc/task-gitlab.md`, then `Go on with your proposals` | 4 to 10 min |
+| Demo | What changes | Where you run it | What you type |
+|---|---|---|---|
+| 1 | Nothing: just ask | an empty folder `blank` | one prompt |
+| 2 | A better prompt plus the company's documents | a folder `demo2` with two company files | one prompt |
+| 3 | A method and the reference texts | the lab folder `ai-cyber-lab` | `/grc-assess samples/grc/task.md`, then `Go on with your proposals` |
+| 4 | A real company's public evidence | the lab folder `ai-cyber-lab` | `/grc-assess samples/grc/task-gitlab.md`, then `Go on with your proposals` |
 
-**Instructors:** run them in this order. Demo 4 is slow: start it as soon as demo 3 has
-shown its report, and talk through demo 3 while demo 4 runs.
+**Instructors:** run them in this order. Demos 3 and 4 take a few minutes each: start
+the run first, then explain what the agent is doing while it works.
 
 ## The task
 
@@ -90,7 +90,7 @@ how most people start.
    article and control numbers.
    ```
 
-**What you should see:** a table of requirements with article and section numbers, and
+**What to look for:** a table of requirements with article and section numbers, and
 no verdict: it cannot say whether you comply, because it knows nothing about the company.
 It names no source for its numbers.
 
@@ -133,7 +133,7 @@ Still no reference texts and no method.
 
 3. When it asks to read the two files, allow it.
 
-**What you should see:** a table about this company, with quotes. It should find that
+**What to look for:** a table about this company, with quotes. It should find that
 the MFA answer and the profile disagree: the answers say the VPN requires a second factor,
 the profile says the freelancers' VPN accounts have none.
 
@@ -189,7 +189,7 @@ Open `.claude/skills/grc-assess/SKILL.md` to read it: it is plain English.
 4. It asks to run search commands such as `grep` or `Select-String` on the files. Choose
    **"Yes, and don't ask again"** for that command in this folder, or you click yes
    twenty times.
-5. After about three minutes it writes `work/reports/<date>-gap-beispiel-it-draft.md` and
+5. After a few minutes it writes `work/reports/<date>-gap-beispiel-it-draft.md` and
    shows the summary table. Type `save it`.
 6. Open the report:
 
@@ -197,10 +197,12 @@ Open `.claude/skills/grc-assess/SKILL.md` to read it: it is plain English.
    notepad (Get-ChildItem "$HOME\ai-cyber-lab\work\reports\*gap-beispiel-it*.md" | Select-Object -Last 1).FullName
    ```
 
-**What you should see:** questions before any verdict; for each control the requirement
+**What to look for:** questions before any verdict; for each control the requirement
 quoted from `references/grc/` with its section; evidence with file and line numbers; a
-status with a reason, a risk score, a recommendation and follow-up questions. In the test
-runs, MFA was always "gap" (the contradiction plus the shared night account `rmm-night`).
+status with a reason, a risk score, a recommendation and follow-up questions. The main
+finding to look for: does it catch that the MFA answer and the profile disagree, and the
+shared night account `rmm-night`? Your verdicts may differ from your neighbour's; compare
+the evidence.
 
 **Check it yourself:** open one quote at its line number, for example:
 
@@ -232,11 +234,11 @@ fetches seven of those pages from the web and checks them against NIST CSF 2.0.
 4. It asks to fetch from `gitlab.com`, and usually also to download the pages with
    `curl` into `work/evidence/` (faster, and it keeps a copy it can quote from). Allow
    both: **"Yes, and don't ask again"**.
-5. Wait **4 to 10 minutes**. (Instructors: start it, then go back to demo 3's report.)
+5. Wait a few minutes while it reads the pages.
 6. When it shows the draft summary, type `save it`, and open it like in demo 3 (the file
    name contains `gitlab`).
 
-**What you should see:** real sentences from a real company, each with a link to the page
+**What to look for:** real sentences from a real company, each with a link to the page
 on `handbook.gitlab.com` that you can click. And where the public text stops: access
 reviews with no frequency for privileged access, MFA that "must be enforced" on one line
 and is required "whenever possible" on another, no training for management, a pointer to
