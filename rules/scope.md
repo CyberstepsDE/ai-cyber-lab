@@ -1,4 +1,4 @@
-# Scope: act only where you are authorised
+# Scope: act only where you are authorized
 
 > **Load this when:** you are about to run a tool against a host, a URL or an account,
 > or a task mentions a system by name.
@@ -6,7 +6,7 @@
 ## The rule
 
 **You act only on targets listed in `work/scope.yaml`, during its window, with the tools it
-allows.** Authorisation is the line between a security test and a crime. A target that
+allows.** Authorization is the line between a security test and a crime. A target that
 is not on the list is out of scope, however close it looks.
 
 ## Before every action against a system

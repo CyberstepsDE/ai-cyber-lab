@@ -13,7 +13,7 @@ file.
 
 1. `AGENTS.md`: the rules you work under. All of it.
 2. `work/scope.yaml`, if it exists: what you are allowed to touch, and when. If it does
-   not exist, you may analyse files in `samples/` and `work/` but act against no system.
+   not exist, you may analyze files in `samples/` and `work/` but act against no system.
 3. `work/WORK_LOG.md`, if it exists: the note the previous session left. Read the top
    entry. A fresh lab has none.
 4. The task the person gave you, if any, matched to a skill in the table in `AGENTS.md`.

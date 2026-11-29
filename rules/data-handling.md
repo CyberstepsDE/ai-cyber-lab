@@ -11,7 +11,7 @@ Anthropic; with another provider, to that provider and the company that hosts th
 with a local model through Ollama it stays on the laptop.
 
 **So:** work only with synthetic data (`samples/`) or data from the lab. Never real
-logs from an employer, real mailboxes or real personal data. If you need to analyse
+logs from an employer, real mailboxes or real personal data. If you need to analyze
 something sensitive at work, that is a decision for your employer, and a local model is
 one of the options.
 
