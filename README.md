@@ -22,9 +22,10 @@ ai-cyber-lab/
 │   └── what-checks-prove.md  what a check proves, and what it cannot
 ├── .claude/
 │   ├── settings.json       starts the agent in Manual mode, asks before ssh and git push
-│   └── skills/             the routines: /lab-start, /lab-save, /triage-log, /review-findings, /report, /pentest
+│   └── skills/             the routines: /lab-start, /lab-save, /triage-log, /review-findings, /report, /pentest, /grc-assess
 ├── samples/                practice data (see below)
-├── templates/              report formats: incident note, assessment report
+├── templates/              report formats: incident note, assessment report, gap assessment
+├── references/grc/         public GRC texts: NIS2, Regulation 2024/2690, NIST CSF 2.0
 ├── scope.example.yaml      copy to work/scope.yaml when your instructor gives you lab targets
 ├── scope.assetdesk.example.yaml  ready-made scope for the AssetDesk practice target
 ├── ollama.json             start the agent on a model on your own laptop
@@ -114,6 +115,13 @@ folder the installer uses (`~/.local/bin`) on your PATH for every new terminal; 
 terminal uses zsh, so the line goes into `~/.zshrc`.
 
 `work/` on Kali and `work/` on Windows are two separate folders: each lab keeps its own work.
+
+## GRC practice: a gap check with the agent
+
+The four AI-for-GRC demos (the task, the prompts, what to watch) are in
+[docs/grc-demos.md](docs/grc-demos.md). The invented company is in `samples/grc/`, the
+public reference texts in `references/grc/`, and the method in `/grc-assess`. No target
+to run: Windows or Kali both work.
 
 ## Practice target: AssetDesk
 
