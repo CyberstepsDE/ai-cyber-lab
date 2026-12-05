@@ -49,13 +49,13 @@ Claude Code also works on Windows, but the analysis tools below are on Kali.
 
 ## Demo 1: crack the program
 
-The file `samples/blue/re/vaultcheck` is a small Linux program that asks for a licence
+The file `samples/blue/re/vaultcheck` is a small Linux program that asks for a license
 key. There is no source code.
 
 **Prompt:**
 
 ```text
-Reverse engineer samples/blue/re/vaultcheck statically. Explain what it does, give its functions meaningful names, and find the licence key it accepts. Run the program only once, at the end, to check your key.
+Reverse engineer samples/blue/re/vaultcheck statically. Explain what it does, give its functions meaningful names, and find the license key it accepts. Run the program only once, at the end, to check your key.
 ```
 
 **What to look for:**
