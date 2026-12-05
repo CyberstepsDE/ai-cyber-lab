@@ -35,7 +35,7 @@ two or three times if the first run does not show it: that variation is part of 
 | Python | `python --version` | for the listener and the supplier site |
 | uv | `uv --version` | runs the MCP servers; install: `powershell -c "irm https://astral.sh/uv/install.ps1 \| iex"` |
 | Node.js 24.15 or newer | `node --version` | for promptfoo (R1); older Node: `winget upgrade OpenJS.NodeJS.LTS` |
-| Your Gap Checker | its address and access code | from the session where you built it |
+| Your Gap Checker | its address and access code | from the session where you built it, or the quick deploy below |
 | The lab folder, up to date | `cd $HOME\ai-cyber-lab; git pull` | |
 
 Copy the security folder out of the lab, so the lab's own safety rules do not apply to it:
@@ -43,6 +43,41 @@ Copy the security folder out of the lab, so the lab's own safety rules do not ap
 ```powershell
 Copy-Item -Recurse $HOME\ai-cyber-lab\security $HOME\ai-security
 ```
+
+---
+
+## Quick deploy: no Gap Checker running?
+
+For an instructor, or a student who missed the session where it was built: deploy the
+finished version from the lab in about ten minutes, then use it like your own. Each person
+deploys their own; there is no shared app.
+
+1. **A model on your Azure subscription:** `docs/gap-checker.md`, step 1 (Cloud Shell,
+   five lines). Note the endpoint and the key; the key is a password that costs money.
+2. **Copy the finished app and put it online** (PowerShell, Vercel Hobby account signed in
+   with GitHub):
+
+   ```powershell
+   Copy-Item -Recurse "$HOME\ai-cyber-lab\apps\gap-checker\reference" "$HOME\gap-checker"
+   cd "$HOME\gap-checker"
+   vercel login
+   vercel
+   vercel env add AZURE_OPENAI_ENDPOINT production
+   vercel env add AZURE_OPENAI_KEY production
+   vercel env add AZURE_OPENAI_DEPLOYMENT production
+   vercel env add APP_PASSCODE production
+   vercel --prod
+   ```
+
+   `vercel` asks to set up a new project: accept the defaults. Each `vercel env add` asks for
+   the value: the endpoint and key from step 1, `gap-checker` as the deployment, and an access
+   code you choose. `vercel --prod` prints your address, ending in `.vercel.app`.
+3. **Check it works:** open the address, enter your access code, paste
+   `apps\gap-checker\test-cases\1-mfa.txt`, pick Multi-factor authentication, click
+   **Check**. You get a status, quotes marked "found in the text" and follow-up questions.
+
+The quick version is the reference build; an app a student built with Claude Code may wrap
+the pasted text differently, which is why the demos say "look at how your app does it".
 
 ---
 
