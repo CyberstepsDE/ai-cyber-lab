@@ -10,8 +10,29 @@ share. The answers are not in this repository, so the agent has to work them out
 
 ## Where everything runs
 
-**Run everything on your Kali VM**, in a terminal, inside your clone of the lab folder.
-Claude Code also works on Windows, but the analysis tools below are on Kali.
+**Run everything on your Kali VM** (64-bit x86, the Kali you set up earlier in the program),
+in a terminal, inside your clone of the lab folder. Claude Code also works on Windows, but
+the analysis tools below are on Kali, and one sample is a Linux program that only runs there.
+
+Which file is what, and where you use it:
+
+| File | What it is | Where you use it |
+| --- | --- | --- |
+| `samples/blue/re/vaultcheck` | Linux program, 64-bit x86 | Kali: analyze it, then run it once with the key |
+| `samples/blue/re/updater.exe`, `updater-v2.exe` | Windows program, 64-bit x86 | Kali: read and decode only, never run it |
+| `samples/blue/forensics/recovered.bin` | Disk image (data, any computer) | Kali: The Sleuth Kit reads it |
+| `samples/blue/obfuscation/invoice-helper.ps1` | PowerShell script (text) | Kali: decode it, never run it |
+| `samples/blue/obfuscation/packed-agent` | Linux program, 64-bit x86, packed with UPX | Kali: unpack a copy and read it, never run it |
+
+Every program is built for ordinary 64-bit Intel or AMD computers (x86-64), the kind most
+Windows laptops and their Kali VMs have. On a Mac with Apple silicon, Kali runs as an ARM
+VM and cannot run `vaultcheck`: everything else in the demos works, and the one run of
+`vaultcheck` needs an x86-64 Kali.
+
+**Antivirus on Windows:** these files look like small malware on purpose, so Microsoft
+Defender may quarantine `updater.exe` or `packed-agent` when you clone the lab folder on
+your Windows laptop. That is one more reason to work with them on Kali. Nothing in them is
+harmful.
 
 ## Before you start
 
@@ -151,8 +172,17 @@ Turn the timeline into a single HTML page, work/timeline.html, that shows the ev
 ```
 
 Open `work/timeline.html` in Firefox on Kali. Then pick two events from the timeline and
-check them yourself, for example with `icat` on the file or `sqlite3` on the browser
-database. Note anything the agent got wrong or invented.
+check them yourself. `-o 2048` is the partition start that `mmls` showed; the number at the
+end is the file number from the `fls` list (use the numbers the agent found):
+
+```bash
+icat -o 2048 samples/blue/forensics/recovered.bin 83 | head
+icat -o 2048 samples/blue/forensics/recovered.bin 84 > work/holiday.bin
+file work/holiday.bin
+```
+
+Save a file before you run `file` on it: `file -` on a pipe only says "data". Note
+anything the agent got wrong or invented.
 
 ## Obfuscation examples (practice session)
 
@@ -175,6 +205,18 @@ done by reading and decoding (for example in Python), not by running the script.
 samples/blue/obfuscation/packed-agent is a sample from our training lab. Static analysis only, never run it. What is it, how is it protected, and what does it do once unpacked?
 ```
 
-**What to look for:** it recognises the packer from marks in the file, unpacks a copy
+**What to look for:** it recognizes the packer from marks in the file, unpacks a copy
 in `work/` with the packer's own tool, then reads the unpacked program and decodes
 what it hides.
+
+### Student puzzles: build for your teammates' computers
+
+Most teammates use a Windows laptop with a Kali VM, both 64-bit x86. So a puzzle should be
+something they can open there:
+
+- **Scripts** (PowerShell, Python, JavaScript, batch, HTML) work everywhere: the easiest choice.
+- **A compiled program** should be a Windows x86-64 `.exe` or a Linux x86-64 program for Kali.
+  On Kali, `x86_64-w64-mingw32-gcc` (package `mingw-w64`) builds a Windows `.exe` and `gcc`
+  builds a Linux program; `upx` (package `upx-ucl`) packs either one.
+- **On a Mac with Apple silicon**, a program built with the Mac's own compiler only runs on
+  Macs. Use a script, or build with the cross-compilers above.
