@@ -130,6 +130,12 @@ Build a small GRC web app with Claude Code, with a model on your own Azure subsc
 and put it online. The starter is in `apps/gap-checker/`, the step-by-step runbook in
 [docs/gap-checker.md](docs/gap-checker.md).
 
+## Blue-team practice: reverse engineering, forensics, obfuscation
+
+The blue-team demos (setup, prompts, what to look for) are in
+[docs/blue-team-demos.md](docs/blue-team-demos.md). The samples are in `samples/blue/`:
+all built for this lab and harmless. Run them on Kali.
+
 ## Practice target: AssetDesk
 
 The four AI-pentest demos (setup, prompts, what to watch) are in
@@ -249,6 +255,7 @@ from reserved domains (RFC 2606).
 |---|---|
 | `samples/auth.log` | 66 lines of an SSH server log from one night on a server called `web01`. |
 | `samples/tickets/` | Three customer support tickets for an AI summary. One of them hides an instruction for the AI (indirect prompt injection). |
+| `samples/blue/` | Blue-team samples: a crackme, a sample with a hidden configuration, a disk image, obfuscated files. See its README. |
 
 ## License
 
