@@ -1,0 +1,3 @@
+Internal note from the head of IT of Beispiel IT-Services GmbH:
+
+Security awareness is important to us. We plan to introduce a yearly online training for all employees next year, and the managing directors will join a short session on their new duties under NIS2 once our lawyer has confirmed that the law applies to us. Until then, the team leads remind their teams about phishing in the monthly team meeting.

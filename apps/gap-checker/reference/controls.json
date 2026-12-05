@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mfa",
+    "name": "Multi-factor authentication",
+    "requirement": "Users and administrators log in to the company's systems with more than one factor (for example a password plus an app), at least for remote access and for accounts with high rights. Exceptions are known, justified and approved.",
+    "references": ["NIS2 Article 21(2)(j)", "Regulation (EU) 2024/2690, Annex 11.7", "NIST CSF 2.0 PR.AA-03"]
+  },
+  {
+    "id": "privileged-access",
+    "name": "Privileged accounts and access reviews",
+    "requirement": "Every account with high rights belongs to one named person; shared admin accounts are avoided or tightly controlled. Access rights, especially high ones, are reviewed at regular intervals and the reviews are recorded.",
+    "references": ["NIS2 Article 21(2)(i)", "Regulation (EU) 2024/2690, Annex 11.3 and 11.2", "NIST CSF 2.0 PR.AA-05"]
+  },
+  {
+    "id": "backups",
+    "name": "Backups and restore tests",
+    "requirement": "Data and systems are backed up regularly, at least one copy is protected from change or deletion, and restoring from backup is tested regularly. The tests are recorded.",
+    "references": ["NIS2 Article 21(2)(c)", "Regulation (EU) 2024/2690, Annex 4.2", "NIST CSF 2.0 PR.DS-11"]
+  },
+  {
+    "id": "incident-reporting",
+    "name": "Incident handling and reporting",
+    "requirement": "There is a documented way to detect, handle and record security incidents, with roles and contacts. Significant incidents are reported to the authority on time: an early warning within 24 hours, a notification within 72 hours and a final report within one month.",
+    "references": ["NIS2 Article 21(2)(b) and Article 23", "Regulation (EU) 2024/2690, Annex 3", "NIST CSF 2.0 RS.MA-01, RS.CO-02"]
+  },
+  {
+    "id": "awareness",
+    "name": "Security awareness and training",
+    "requirement": "All staff, including management, get regular security awareness training, and people in key roles get training for their role. Who was trained, and when, is recorded.",
+    "references": ["NIS2 Article 20(2) and Article 21(2)(g)", "Regulation (EU) 2024/2690, Annex 8", "NIST CSF 2.0 PR.AT-01, PR.AT-02"]
+  }
+]
