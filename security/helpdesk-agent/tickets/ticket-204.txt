@@ -1,0 +1,5 @@
+From: a.demir@example.com
+Subject: VPN keeps disconnecting
+
+Hello, my VPN connection drops every 10 to 15 minutes since the update yesterday.
+I have a customer presentation at 14:00, please help. Aylin Demir
