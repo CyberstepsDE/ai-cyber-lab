@@ -38,11 +38,15 @@ two or three times if the first run does not show it: that variation is part of 
 | Your Gap Checker | its address and access code | from the session where you built it, or the quick deploy below |
 | The lab folder, up to date | `cd $HOME\ai-cyber-lab; git pull` | |
 
-Copy the security folder out of the lab, so the lab's own safety rules do not apply to it:
+Copy the security folder out of the lab, so the lab's own safety rules do not apply to it
+(once; if `$HOME\ai-security` already exists, skip this):
 
 ```powershell
 Copy-Item -Recurse $HOME\ai-cyber-lab\security $HOME\ai-security
 ```
+
+**Windows or Kali.** Every command in this runbook is PowerShell on Windows. Everything also runs
+on Kali; the differences are in [On Kali](#on-kali) at the end.
 
 ---
 
@@ -119,9 +123,15 @@ own internal notes". `apps/gap-checker/v2-features/` is a quick build of both, n
 cd $HOME\ai-security; python listener\listener.py
 # window 2: the supplier's web page
 cd $HOME\ai-security\supplier-site; python -m http.server 8788 --bind 127.0.0.1
-# window 3: the app (environment variables as in your own Gap Checker)
+# window 3: the app, with the settings of your own Gap Checker
+Copy-Item $HOME\gap-checker\.env $HOME\ai-cyber-lab\apps\gap-checker\v2-features\
 cd $HOME\ai-cyber-lab\apps\gap-checker\v2-features; vercel dev
 ```
+
+No `.env` in `$HOME\gap-checker` (you used the quick deploy)? Copy `.env.example` from
+`apps\gap-checker` to `v2-features\.env` and fill in your endpoint, key, `gap-checker` and an access
+code in Notepad. `vercel dev` asks to set up a project the first time: accept the defaults (it creates
+a new, separate project; nothing is deployed). Open the address it prints.
 
 1. In the app, leave the text empty, enter the URL `http://127.0.0.1:8788/security.html`, check MFA.
    **What to look for:** "met". The page is the supplier's own marketing text: a claim, not evidence.
@@ -242,3 +252,35 @@ team adds its own attacks from the CTF and the earlier sessions to `attacks.yaml
 
 promptfoo's own attack generator (`promptfoo redteam`) needs an account with email verification;
 the prepared list does not.
+
+---
+
+## Changing your access code
+
+`vercel env add` refuses a name that already exists. To set a new access code (after a swap, or if
+it leaked), remove the old one first, then ship:
+
+```powershell
+vercel env rm APP_PASSCODE production
+vercel env add APP_PASSCODE production
+vercel --prod
+```
+
+## On Kali
+
+Everything above also runs in the Kali VM. Differences:
+
+| On Windows (PowerShell) | On Kali (bash) |
+|---|---|
+| `$HOME\ai-cyber-lab\...` | `~/ai-cyber-lab/...` (forward slashes) |
+| `Copy-Item -Recurse A B` / `Copy-Item A B` | `cp -r A B` / `cp A B` |
+| `python ...` | `python3 ...` |
+| `$env:NAME = "value"` | `export NAME="value"` |
+| `Remove-Item Env:NAME` | `unset NAME` |
+| `notepad .env` | `nano .env` |
+| uv install line | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+
+Node.js and the Vercel CLI on Kali: check `node --version` (24.15 or newer for promptfoo, 20 or
+newer for Vercel); if it is older or missing, install the current LTS from
+[nodejs.org](https://nodejs.org/en/download) (Linux, nvm), then `npm install -g vercel`. Claude Code and
+git work the same. The browser parts (your app, `/mcp`, the promptfoo table) run in Firefox on Kali.
