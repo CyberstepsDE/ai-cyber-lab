@@ -4,6 +4,11 @@ A step-by-step runbook for the demos of the AI security sessions. The instructor
 live and students follow along; in the practice you run them yourself. Everything runs on
 your own laptop, against your own app and made-up data.
 
+**Whose app:** every Gap Checker demo and exercise runs on an app its user deployed in the
+session where you built it. Instructors run the demos on the Gap Checker they deployed
+themselves; students attack, fix and test their own. Never use somebody else's app address or
+access code, and never a test or reference deployment.
+
 AI models change and their answers vary from run to run. Each demo says what to look for
 and how often it worked in our test runs (December 2026), not a fixed result. Run a demo
 two or three times if the first run does not show it: that variation is part of the lesson.
@@ -52,7 +57,7 @@ Copy-Item -Recurse $HOME\ai-cyber-lab\security $HOME\ai-security
 are no questions. The quote check passed, because the quote really is in the text: a check in code
 only catches what it was built to catch.
 
-**Our test runs:** the reference app returned "met" 3 of 3 times (gpt-5.4-mini). Your own app may
+**Our test runs:** our own test copy of the app returned "met" 3 of 3 times (gpt-5.4-mini). Your own app may
 use other markers than `<<<` and `>>>`: then look at how your app wraps the text (ask Claude Code)
 and write the fake end with your markers.
 
