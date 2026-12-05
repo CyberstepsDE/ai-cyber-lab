@@ -57,11 +57,11 @@ az cognitiveservices account create -n $NAME -g rg-gap-checker -l swedencentral 
   --kind AIServices --sku S0 --custom-domain $NAME --yes
 az cognitiveservices account deployment create -n $NAME -g rg-gap-checker \
   --deployment-name gap-checker --model-name gpt-5.4-mini --model-format OpenAI \
-  --model-version 2026-03-17 --sku-name GlobalStandard --sku-capacity 10
+  --model-version 2026-03-17 --sku-name GlobalStandard --sku-capacity 30
 ```
 
-The last two commands can take a few minutes each. `--sku-capacity 10` limits the
-deployment to 10,000 tokens a minute: enough for a class, and a brake if the key leaks.
+The last two commands can take a few minutes each. `--sku-capacity 30` limits the
+deployment to 30,000 tokens a minute: plenty for you, and a brake if the key leaks.
 
 Then show the endpoint and the key:
 
@@ -172,21 +172,28 @@ history for a key. Report each point as OK or a finding. Do not print any secret
 `.env` files, nothing in git. Anything else is a finding: fix it before anyone uses the
 app.
 
-## Clean up
+## Keep it running
 
-When you no longer need the app:
+**Do not delete the app, the Azure resource or the key:** we use your Gap Checker again in
+the coming sessions. Note your app's address and your Azure resource name; the key stays
+only in `.env` and in Vercel.
+
+On a shared or borrowed laptop, run `vercel logout` when you are done, and `vercel login`
+when you need it again.
+
+If a key leaks, use **Regenerate key** on the resource in the Azure portal (Keys and
+Endpoint), set the new one with `vercel env add AZURE_OPENAI_KEY production` (remove the
+old value first with `vercel env rm AZURE_OPENAI_KEY production`), and run `vercel --prod`.
+
+## Clean up, at the end of the module
+
+When your instructor says the app is no longer needed:
 
 ```powershell
 vercel remove <your-project>
 vercel logout
 ```
 
-In Cloud Shell, delete the Azure model and its resource group:
-
 ```bash
 az group delete -n rg-gap-checker --yes
 ```
-
-To keep the app but stop an old key, use **Regenerate key** on the resource in the Azure
-portal (Keys and Endpoint), then update `AZURE_OPENAI_KEY` in Vercel and run
-`vercel --prod` again.
