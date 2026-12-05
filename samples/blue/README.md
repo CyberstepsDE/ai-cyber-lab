@@ -13,6 +13,9 @@ still look like the real thing, so treat them the way you would treat a real sam
 | `obfuscation/` | `invoice-helper.ps1` | An obfuscated PowerShell script. |
 | `obfuscation/` | `packed-agent` | A packed Linux program that unpacks itself when it starts. |
 
+Every program here is built for ordinary 64-bit Intel or AMD computers (x86-64): Windows
+laptops and their Kali VMs. The runbook says which file to use on which machine.
+
 ## Rules
 
 - **Static analysis first.** Read and decode the files; do not run them. The one exception
