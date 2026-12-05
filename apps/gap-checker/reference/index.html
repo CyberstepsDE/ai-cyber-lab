@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gap Checker</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1b2a41; }
+  h1 { margin-bottom: .2rem; }
+  .note { background: #eef4fb; border-left: 4px solid #2f6db5; padding: .6rem .8rem; margin: 1rem 0; }
+  label { display: block; font-weight: 600; margin-top: 1rem; }
+  textarea { width: 100%; min-height: 200px; font: inherit; padding: .5rem; box-sizing: border-box; }
+  select, input, button { font: inherit; padding: .45rem .6rem; }
+  button { background: #1b2a41; color: #fff; border: 0; border-radius: 6px; cursor: pointer; margin-top: 1rem; }
+  button:disabled { opacity: .5; }
+  .card { border: 1px solid #d0d7e2; border-radius: 8px; padding: 1rem; margin-top: 1.2rem; }
+  .status { display: inline-block; padding: .2rem .6rem; border-radius: 99px; font-weight: 700; }
+  .s-met { background: #d8f3dc; } .s-partly-met { background: #fff1c2; }
+  .s-gap { background: #ffd6d6; } .s-open { background: #e2e6ee; }
+  blockquote { margin: .5rem 0; padding: .4rem .7rem; border-left: 4px solid #6aa36f; background: #f6faf6; }
+  blockquote.missing { border-color: #c62828; background: #fff3f3; }
+  .tag { font-size: .8rem; font-weight: 700; margin-left: .4rem; }
+  .tag.bad { color: #c62828; } .tag.ok { color: #2e7d32; }
+  .error { color: #c62828; font-weight: 600; margin-top: 1rem; }
+  small { color: #56627a; }
+</style>
+</head>
+<body>
+<h1>Gap Checker</h1>
+<small>A first check of one security control against one text.</small>
+<p class="note">The model proposes. You check every quote and decide. Paste only practice texts: what you paste is sent to the model provider.</p>
+
+<label for="code">Access code</label>
+<input id="code" type="password" autocomplete="off">
+
+<label for="control">Control</label>
+<select id="control"></select>
+
+<label for="text">Text to check (an answer, a policy, an interview note)</label>
+<textarea id="text" placeholder="Paste the text here"></textarea>
+
+<button id="check">Check</button>
+<div id="error" class="error"></div>
+<div id="result"></div>
+
+<script>
+const el = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+fetch("/api/check").then((r) => r.json()).then((list) => {
+  el("control").innerHTML = list.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+});
+
+el("check").onclick = async () => {
+  el("error").textContent = ""; el("result").innerHTML = "";
+  el("check").disabled = true; el("check").textContent = "Checking...";
+  try {
+    const r = await fetch("/api/check", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-access-code": el("code").value },
+      body: JSON.stringify({ controlId: el("control").value, text: el("text").value }),
+    });
+    const d = await r.json();
+    if (!r.ok) { el("error").textContent = d.error || "Something went wrong."; return; }
+    const cls = "s-" + d.status.toLowerCase().replace(/\s+/g, "-");
+    el("result").innerHTML = `
+      <div class="card">
+        <div><span class="status ${esc(cls)}">${esc(d.status)}</span> <strong>${esc(d.control.name)}</strong></div>
+        <p><small>${esc(d.control.requirement)}<br>${esc(d.control.references.join(" | "))}</small></p>
+        <h3>Evidence quoted by the model</h3>
+        ${d.quotes.length ? d.quotes.map((q) => `<blockquote class="${q.found ? "" : "missing"}">${esc(q.text)}
+          <span class="tag ${q.found ? "ok" : "bad"}">${q.found ? "found in the text" : "NOT FOUND in the text"}</span></blockquote>`).join("") : "<p>No quotes.</p>"}
+        <h3>What is missing</h3><p>${esc(d.missing) || "-"}</p>
+        <h3>Follow-up questions</h3><ol>${d.questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ol>
+      </div>`;
+  } catch (e) {
+    el("error").textContent = "No answer from the server.";
+  } finally {
+    el("check").disabled = false; el("check").textContent = "Check";
+  }
+};
+</script>
+</body>
+</html>

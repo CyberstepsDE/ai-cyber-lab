@@ -1,0 +1,3 @@
+From the questionnaire answers of Beispiel IT-Services GmbH (Q09, answered by the head of IT):
+
+Our servers and the customer servers we manage are backed up every night to the backup appliance in our office, and a second copy goes to an EU cloud backup provider, where it cannot be changed or deleted for 30 days. All backup data is encrypted with AES-256 before it leaves the office. We restore single files for customers almost every week through tickets. The last full restore test of a complete server was in November 2024.

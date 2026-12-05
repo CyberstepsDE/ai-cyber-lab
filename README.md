@@ -24,6 +24,7 @@ ai-cyber-lab/
 │   ├── settings.json       starts the agent in Manual mode, asks before ssh and git push
 │   └── skills/             the routines: /lab-start, /lab-save, /triage-log, /review-findings, /report, /pentest, /grc-assess
 ├── samples/                practice data (see below)
+├── apps/                   apps you build with the agent (gap-checker)
 ├── templates/              report formats: incident note, assessment report, gap assessment
 ├── references/grc/         public GRC texts: NIS2, Regulation 2024/2690, NIST CSF 2.0
 ├── scope.example.yaml      copy to work/scope.yaml when your instructor gives you lab targets
@@ -122,6 +123,12 @@ The four AI-for-GRC demos (the task, the prompts, what to watch) are in
 [docs/grc-demos.md](docs/grc-demos.md). The invented company is in `samples/grc/`, the
 public reference texts in `references/grc/`, and the method in `/grc-assess`. No target
 to run: Windows or Kali both work.
+
+## Build an app: Gap Checker
+
+Build a small GRC web app with Claude Code, with a model on your own Azure subscription,
+and put it online. The starter is in `apps/gap-checker/`, the step-by-step runbook in
+[docs/gap-checker.md](docs/gap-checker.md).
 
 ## Practice target: AssetDesk
 

@@ -1,0 +1,7 @@
+From the questionnaire answers of Beispiel IT-Services GmbH (Q23, answered by the head of IT):
+
+MFA is enforced for all remote access: Microsoft 365, the RMM platform and the VPN all require a second factor. Our administrator accounts also use MFA.
+
+From the company profile, section "How the three freelancers connect":
+
+The freelancers log in to the company VPN with a username and password. Their VPN accounts are not covered by multi-factor authentication.
