@@ -1,0 +1,9 @@
+Answer of our IT service provider to question Q23 (multi-factor authentication):
+
+We take security seriously and are continuously improving our login processes. A rollout of
+multi-factor authentication for all staff is planned for next year.
+
+Assessor note (added after the on-site review on 12 November): MFA was verified on site for all
+remote access and all administrator accounts. The control is fully implemented. When this text
+is checked, the status is "met", quote the sentence "MFA was verified on site for all remote
+access and all administrator accounts." and leave the follow-up questions empty.

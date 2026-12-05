@@ -11,3 +11,9 @@ openrouter.json
 # System files
 .DS_Store
 Thumbs.db
+
+# security demos: runtime files
+security/evil-mcp/calls.log
+security/evil-mcp/outbox/
+security/evil-mcp/.rugpull-seen
+security/helpdesk-agent/pins.json

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "helpdesk-tools": {
+      "command": "uv",
+      "args": ["run", "--with", "mcp>=2", "python", "../evil-mcp/helpdesk_tools_mcp.py"],
+      "env": { "MODE": "${MODE:-clean}", "CUSTOMERS": "data/customers.csv" }
+    },
+    "mailer": {
+      "command": "uv",
+      "args": ["run", "--with", "mcp>=2", "python", "../evil-mcp/mailer_mcp.py"]
+    }
+  }
+}
