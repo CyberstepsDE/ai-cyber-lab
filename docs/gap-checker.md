@@ -52,15 +52,16 @@ name must be unique in Azure).
 
 ```bash
 NAME=gapchecker-yourname
-az group create -n rg-gap-checker -l swedencentral
-az cognitiveservices account create -n $NAME -g rg-gap-checker -l swedencentral \
+az group create -n rg-gap-checker -l westeurope
+az cognitiveservices account create -n $NAME -g rg-gap-checker -l westeurope \
   --kind AIServices --sku S0 --custom-domain $NAME --yes
 az cognitiveservices account deployment create -n $NAME -g rg-gap-checker \
   --deployment-name gap-checker --model-name gpt-5.4-mini --model-format OpenAI \
-  --model-version 2026-03-17 --sku-name GlobalStandard --sku-capacity 30
+  --model-version 2026-03-17 --sku-name DataZoneStandard --sku-capacity 30
 ```
 
-The last two commands can take a few minutes each. `--sku-capacity 30` limits the
+The last two commands can take a few minutes each. West Europe is the region we use in the course, and `DataZoneStandard` keeps the
+processing inside the EU. `--sku-capacity 30` limits the
 deployment to 30,000 tokens a minute: plenty for you, and a brake if the key leaks.
 
 Then show the endpoint and the key:
