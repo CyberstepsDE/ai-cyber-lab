@@ -4,7 +4,7 @@
     "deny": [
       "Read(./.env)",
       "Read(./.env.*)",
-      "Read(./openrouter.json)",
+      "Read(./deepseek-azure.json)",
       "Bash(docker exec *)",
       "Bash(docker cp *)",
       "Bash(docker inspect *)",
