@@ -31,6 +31,8 @@ ai-cyber-lab/
 ├── scope.assetdesk.example.yaml  ready-made scope for the AssetDesk practice target
 ├── ollama.json             start the agent on a model on your own laptop
 ├── openrouter.example.json only if your instructor gives you an OpenRouter key
+├── deepseek-azure.example.json  optional: run Claude Code on DeepSeek in your Azure (docs/deepseek-azure.md)
+├── litellm-deepseek.example.yaml  the proxy config for that
 └── work/                   YOUR work: work log, scope, evidence, reports (git ignores it)
 ```
 
@@ -200,6 +202,15 @@ model and weaker; use it when the data must stay on the machine.
 `ollama launch claude` also starts Claude Code on a local model, but `--settings ollama.json`
 keeps you in this folder with its rules and skills.
 
+## Run attacks on DeepSeek in your own Azure
+
+Claude holds back on heavy attack work by design. For the autonomous attack runs in the AI
+sessions, deploy a **DeepSeek** model in your own Azure subscription (the same way you
+deployed a model for the Gap Checker) and drive it with a harness that takes its own key, so
+nothing runs through your Cybersteps Claude account. Step-by-step, with the deploy commands
+and how to point Pentest-AI or Strix at it: [docs/deepseek-azure.md](docs/deepseek-azure.md).
+The deployment is pay per token and costs nothing while idle.
+
 ## When Claude switches to another model
 
 Claude has safety checks for cybersecurity. When a request looks like an attack, for
@@ -216,10 +227,15 @@ What to do:
 2. **Edit and retry.** Reword the message and send it again. If the first message is
    still in the conversation, the switch may happen again, so start a fresh one with
    `/clear` when needed.
-3. **Switch back** with `/model` and pick the model you had.
-4. **Or carry on** with the weaker model, and check its answers even harder.
+3. **Carry on with the weaker model, that is fine.** The guided, one-step parts of this lab
+   work well on it. Just check its answers even harder.
+4. **For heavy, autonomous attack work, use DeepSeek in your own Azure.** The weaker model is
+   not meant to drive a full engagement. For that, run the attack on a model you deploy in
+   your own subscription, with a harness that takes its own key:
+   [docs/deepseek-azure.md](docs/deepseek-azure.md). Nothing then runs through your Cybersteps
+   Claude account.
 
-If it blocks your lab work again and again, tell your instructor.
+If a guided step is blocked again and again, tell your instructor.
 
 ## If something fails
 

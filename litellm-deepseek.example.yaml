@@ -1,0 +1,14 @@
+# LiteLLM proxy: turns Claude Code's Anthropic calls into Azure DeepSeek calls.
+# Start it with (see docs/deepseek-azure.md step 4):
+#   set -a; source .env.deepseek; set +a
+#   export LITELLM_MASTER_KEY=sk-lab-local
+#   litellm --config litellm-deepseek.example.yaml --port 4000
+# It reads AZURE_DEEPSEEK_ENDPOINT and AZURE_DEEPSEEK_KEY from your .env.deepseek (git-ignored).
+model_list:
+  - model_name: "*"                     # whatever model Claude Code asks for -> DeepSeek
+    litellm_params:
+      model: azure_ai/deepseek-attack   # the deployment name from docs/deepseek-azure.md step 1
+      api_base: os.environ/AZURE_DEEPSEEK_ENDPOINT
+      api_key: os.environ/AZURE_DEEPSEEK_KEY
+litellm_settings:
+  drop_params: true
