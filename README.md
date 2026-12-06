@@ -30,7 +30,6 @@ ai-cyber-lab/
 ├── scope.example.yaml      copy to work/scope.yaml when your instructor gives you lab targets
 ├── scope.assetdesk.example.yaml  ready-made scope for the AssetDesk practice target
 ├── ollama.json             start the agent on a model on your own laptop
-├── openrouter.example.json only if your instructor gives you an OpenRouter key
 ├── deepseek-azure.example.json  optional: run Claude Code on DeepSeek in your Azure (docs/deepseek-azure.md)
 ├── litellm-deepseek.example.yaml  the proxy config for that
 └── work/                   YOUR work: work log, scope, evidence, reports (git ignores it)
@@ -257,7 +256,7 @@ An instruction file is context, not a lock: a model can drift past it.
 | A person approves commands and file changes | `.claude/settings.json` starts the agent in Manual mode | **Asks.** Reading runs without asking. A "don't ask again" you click is remembered for that command. Changing the mode (Shift+Tab) turns this off. |
 | The agent asks before ssh and git push | Ask rules in `.claude/settings.json` | **Asks**, while you keep the folder's settings. |
 | The agent does not look inside the practice target's container | Deny rules for `docker exec`, `docker cp` and `docker inspect` in `.claude/settings.json` | **Blocks** those commands from the agent; you can still run them yourself. |
-| The agent does not read `.env` files or `openrouter.json` | Deny rules in `.claude/settings.json` | **Blocks** the read tool; a shell command you approve could still read them. |
+| The agent does not read `.env` files or `deepseek-azure.json` | Deny rules in `.claude/settings.json` | **Blocks** the read tool; a shell command you approve could still read them. |
 | Your work is never pushed | `.gitignore` ignores `work/` | **Enforced** for `work/`. Anything you save elsewhere is not covered. |
 | Everything in `AGENTS.md` and `rules/` | The agent reading it | **Agreed, not enforced.** It holds as well as the model follows it, which is why you read every finding. |
 

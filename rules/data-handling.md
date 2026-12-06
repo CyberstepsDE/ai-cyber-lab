@@ -19,7 +19,7 @@ one of the options.
 
 - No key, token, password or connection string goes into a note, a file in `work/`, a
   report or a prompt. If you get a key from your instructor, it lives only in the file
-  the instructions name (such as `openrouter.json`, which git ignores).
+  the instructions name (such as `deepseek-azure.json`, which git ignores).
 - A secret that was pasted into a chat or a file is burned: tell the instructor, who
   replaces it. Deleting the line does not undo it.
 
