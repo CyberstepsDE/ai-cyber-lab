@@ -17,3 +17,4 @@ security/evil-mcp/calls.log
 security/evil-mcp/outbox/
 security/evil-mcp/.rugpull-seen
 security/helpdesk-agent/pins.json
+deepseek-azure.json

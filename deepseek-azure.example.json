@@ -1,0 +1,8 @@
+{
+  "_comment": "Optional: run Claude Code on DeepSeek in your own Azure, through a local LiteLLM proxy. Copy this file to deepseek-azure.json, start the proxy (see docs/deepseek-azure.md step 4), then: claude --settings deepseek-azure.json . You must be SIGNED OUT of the Cybersteps account for the proxy key to be used. deepseek-azure.json is git-ignored. For most work the Pentest-AI route (docs/deepseek-azure.md step 2) is simpler and needs no proxy.",
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://localhost:4000",
+    "ANTHROPIC_AUTH_TOKEN": "sk-lab-local",
+    "ANTHROPIC_API_KEY": ""
+  }
+}
