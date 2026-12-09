@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gap Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Gap Checker</h1>
+    <p class="notice">
+      The model proposes, a person decides. Check every answer against the source before you
+      write a finding. Use practice texts only: everything you paste is sent to the model provider.
+    </p>
+
+    <label for="passcode">Access code</label>
+    <input id="passcode" type="password" autocomplete="off">
+
+    <label for="control">Control</label>
+    <select id="control"></select>
+    <p id="requirement" class="requirement"></p>
+
+    <label for="text">Text to check</label>
+    <textarea id="text" rows="10" placeholder="Paste the text here: a questionnaire answer, a policy, an interview note."></textarea>
+
+    <button id="check" type="button">Check</button>
+
+    <section id="result" aria-live="polite">
+      <p class="placeholder">The result will appear here.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
